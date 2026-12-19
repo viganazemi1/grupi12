@@ -1,0 +1,5 @@
+*.exe
+*.o
+data-demo/
+data/*
+!data/.gitkeep
