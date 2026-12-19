@@ -13,6 +13,12 @@ Push-Location $build
 try {
     $modules = [ordered]@{user='User'; account='Account'; transactions='Transaction'; reports='Report'}
     $final = Test-Path "$root/main.cpp"
+    # Nje dege e njohur duhet te kete testin e vet edhe kur permban module te tjera.
+    $branch = if ($env:GITHUB_HEAD_REF) { $env:GITHUB_HEAD_REF } else { $env:GITHUB_REF_NAME }
+    if ($branch -match '^feature-(user|account|transactions|reports)$') {
+        $required = $Matches[1]
+        if (!(Test-Path "$root/tests/$required.cpp")) { throw "Mungon testi i deges: $required" }
+    }
     $count = 0
     foreach ($name in $modules.Keys) {
         $source = Join-Path $root "tests/$name.cpp"

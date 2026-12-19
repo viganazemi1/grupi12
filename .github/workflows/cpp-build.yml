@@ -21,4 +21,4 @@ jobs:
         shell: msys2 {0}
         run: |
           export PATH="/ucrt64/bin:$PATH"
-          powershell.exe -NoProfile -ExecutionPolicy Bypass -File .github/scripts/test.ps1
+          /c/Windows/System32/WindowsPowerShell/v1.0/powershell.exe -NoProfile -ExecutionPolicy RemoteSigned -File .github/scripts/test.ps1
