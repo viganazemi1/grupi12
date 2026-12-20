@@ -1,0 +1,6 @@
+*.exe
+*.o
+smart-*.txt
+*.bak
+*.tmp
+*fatura-*.txt
