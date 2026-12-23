@@ -11,7 +11,11 @@ SmartMoney është një simulim edukativ në C++ për menaxhimin e financave per
 
 ## Nisja në VS Code
 
-Hapni dosjen `SmartMoney-Simple`. Në terminalin PowerShell kontrolloni që MinGW-w64 është në PATH dhe kompajloni programin.
+Në Windows instaloni MinGW-w64 (64-bit) dhe shtoni dosjen e tij `bin` në `PATH`. Rihapni VS Code, instaloni shtesën C/C++ nga Microsoft dhe hapni dosjen kryesore të projektit që përmban `.vscode`.
+
+Hapni `5-main/main.cpp` dhe shtypni **Ctrl+Shift+B**. Konfigurimi i projektit e lidh automatikisht bibliotekën `bcrypt`. Nga dosja kryesore në PowerShell ekzekutoni `.\5-main\main.exe`.
+
+Për ta kompajluar dhe nisur drejtpërdrejt nga PowerShell, filloni në dosjen kryesore.
 
 ```powershell
 g++ --version
@@ -20,7 +24,7 @@ g++ -std=c++17 -Wall -Wextra -pedantic main.cpp -o SmartMoney.exe -lbcrypt
 .\SmartMoney.exe
 ```
 
-Me `5-main/main.cpp` të hapur, edhe **Ctrl+Shift+B** e kompajlon programin. Për një prezantim të shpejtë zgjidhni **3**, pastaj **2** dhe hyni si `Vigan` me PIN `2468`. Bilanci fillestar është **500.00 EUR**.
+Nëse `g++ --version` dështon, kontrolloni `PATH`. Nëse kompajlimi kalon por VS Code ende nënvizon `Profil&`, provoni **Ctrl+Shift+P** dhe zgjidhni `C/C++: Reset IntelliSense Database`.
 
 ## Ndarja e punës
 
