@@ -3,6 +3,30 @@
 #include "Transaction.h"
 #include "Report.h"
 
+void menyjaTransaksioneve(Profil& p) {
+    while (cin) {
+        cout << "\nTransaksionet | " << p.emri << " | " << para(p.bilanci)
+             << "\n1. Regjistro shpenzim\n2. Transfero para\n3. Historiku"
+             << "\n4. Kerko sipas kategorise\n5. Kartela\n6. Eksporto fature"
+             << "\n7. Kerko ne historik\n8. Njoftimet\n0. Prapa\n";
+
+        int n = zgjedh(8);
+        if (n == 0) return;
+        if (n == 1) shpenzo(p);
+        if (n == 2) transfero(p);
+        if (n == 3) historia(p, Filter{});
+        if (n == 4) {
+            Filter f;
+            f.grupi = zgjidhKategori();
+            if (f.grupi > 0) historia(p, f);
+        }
+        if (n == 5) kartela(p);
+        if (n == 6) eksporto(p);
+        if (n == 7) kerko(p);
+        if (n == 8) njoftimet(p);
+    }
+}
+
 int main() {
     while (cin) {
         if (aktiv == -1) {
@@ -35,9 +59,10 @@ int main() {
                  << "8. Profili im\n"
                  << "9. Ndrysho PIN-in\n"
                  << "10. Shkycu\n"
+                 << "11. Transaksionet\n"
                  << "0. Dil\n";
 
-            int n = zgjedh(10);
+            int n = zgjedh(11);
 
             if (n == 0) break;
             if (n == 1) llogaria.depozito(shuma());
@@ -50,6 +75,7 @@ int main() {
             if (n == 8) profili(p);
             if (n == 9) ndryshoPin(p);
             if (n == 10) aktiv = -1;
+            if (n == 11) menyjaTransaksioneve(p);
         }
     }
 
