@@ -1,5 +1,6 @@
 #include "User.h"
 #include "Account.h"
+#include "Transaction.h"
 #include "Report.h"
 
 int main() {
